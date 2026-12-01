@@ -37,4 +37,5 @@ chrono = "0.4.45"
 serde_json = "1.0.154"
 
 [patch.crates-io]
-hybrid-array = { path = "../hybrid-array-mod" }
+#hybrid-array = { path = "../hybrid-array-mod" }
+hybrid-array = { git = "https://github.com/warthog33/hybrid-array-mod.git/" }
