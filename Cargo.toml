@@ -1,0 +1,37 @@
+[package]
+name = "asymmetric_keyblock"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+#default = [ "hacks" ]
+hacks = ["dep:hex-literal"]
+
+[dependencies]
+aead = "0.6.1"
+aes = "0.9.4"
+cipher = "0.5.2"
+hex-literal = { version = "1.1.0", optional = true }
+keyblock = { path = "../keyblock", features=["hacks"]}
+kdfs = { path = "../kdf_kem_ies/kdfs" }
+kems = { path = "../kdf_kem_ies/kems" }
+hpke = { path = "../kdf_kem_ies/hpke" }
+composite_signatures = { path = "../composite_signatures", features=["rustcrypto-p384"]}
+ml-dsa = "0.1.2"
+ml-kem = "0.3.4"
+openssl = "0.10.82"
+sha2 = "0.11.2"
+base64 = "0.23.1"
+p521 = "0.14.0"
+json = "0.12.4"
+ecdsa = "0.17.0"
+josekit = "0.11.1"
+elliptic-curve = "0.14.3"
+
+[dev-dependencies]
+asymmetric_keyblock = { path = ".", features = ["hacks"]}
+chrono = "0.4.45"
+serde_json = "1.0.154"
+
+[patch.crates-io]
+hybrid-array = { path = "../hybrid-array-mod" }
