@@ -8,8 +8,8 @@ use hpke::hpke_types::{draft_ietf_jose_hpke_encrypt::HPKE0P256Aes128, draft_ietf
 use josekit::{Value, jwe::{JweContext, JweHeaderSet}, jwk::Jwk, jws::JwsHeaderSet};
 use kems::{KemExtensions, draft_ietf_lamps_pq_composite_kem::HybridKemMlKem1024P384Sha3_256};
 use keyblock::{KeyAlgorithm, KeyBlockDAes256, KeyBlockFields, KeyExportability, KeyMode, KeyUsage};
-use asymmetric_keyblock::jwe::{Iso20038ContentEncryption, JweHpkeDecrypter, JweHpkeEncrypter, MlkemDecrypter, MlkemEncrypter, calc_key_akp};
-use asymmetric_keyblock::jws::{JwsAkpSigner, JwsAkpVerifier};
+use jose_keyblock::jwe::{Iso20038ContentEncryption, JweHpkeDecrypter, JweHpkeEncrypter, MlkemDecrypter, MlkemEncrypter, calc_key_akp};
+use jose_keyblock::jws::{JwsAkpSigner, JwsAkpVerifier};
 use ml_dsa::{KeyExport, Keypair, MlDsa87};
 use ml_kem::{FromSeed, kem::Decapsulator};
 

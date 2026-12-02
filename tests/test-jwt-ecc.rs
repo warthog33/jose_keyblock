@@ -9,7 +9,7 @@ use josekit::jwe::{ECDH_ES, JweAlgorithm, JweContext, JweHeaderSet};
 use josekit::jwk::{Jwk};
 use josekit::jws::{JwsHeaderSet, alg::ecdsa::EcdsaJwsAlgorithm};
 use json::object;
-use asymmetric_keyblock::jwe::{EcdhEncrypter, Iso20038ContentEncryption};
+use jose_keyblock::jwe::{EcdhEncrypter, Iso20038ContentEncryption};
 use keyblock::{KeyAlgorithm, KeyBlockDAes256, KeyBlockFields, KeyExportability, KeyMode, KeyUsage};
 use sha2::{Digest};
 
