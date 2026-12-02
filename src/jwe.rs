@@ -1,11 +1,15 @@
 use std::ops::{Add, Sub};
+#[cfg(not(feature="hacks"))]
+use aead::common::getrandom::SysRng;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use cipher::typenum::Unsigned;
 use elliptic_curve::{CurveArithmetic, FieldBytesSize, PublicKey};
 use elliptic_curve::point::PointCompression;
 use elliptic_curve::sec1::{FromSec1Point, ModulusSize, ToSec1Point};
+#[cfg(feature="hacks")]
 use hex_literal::hex;
 use json::object;
+use aead::rand_core::TryRng;
 
 use aead::{Aead, KeyInit};
 
@@ -304,6 +308,7 @@ where C: Kem + KemParams + Send + Send,
     ) -> Result<Option<std::borrow::Cow<'_, [u8]>>, josekit::JoseError> {
         println!( "self.name={}", self.name());
         // Deterministic cek, so it aligns with the samples 
+#[cfg(feature="hacks")]
         let content_encryption_key = match self.name()
         {
             "HPKE-0-KE" => hex!("29A4ABC7B0D0B0E14841E67F7090A0F5").as_slice(),
@@ -311,6 +316,13 @@ where C: Kem + KemParams + Send + Send,
             "HPKE-10-KE" => &hex!("6CB305878F834AD492E409FEF47DB843D3DD920D0FC49321CE17255145FDE491"),
             _ => panic! ( "unsupported HPKE type")
         };
+#[cfg(not(feature="hacks"))]
+        let content_encryption_key = {
+            let mut bytes = [0u8; 32];
+            SysRng.try_fill_bytes(&mut bytes).unwrap();
+            bytes
+        };
+
         Ok(Some(std::borrow::Cow::Owned(content_encryption_key.to_vec())))
     }
 
